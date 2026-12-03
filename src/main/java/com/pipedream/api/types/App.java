@@ -45,6 +45,8 @@ public final class App {
 
     private final Optional<String> oauthAppId;
 
+    private final Optional<AppWorkdayOfficialOauthApp> workdayOfficialOauthApp;
+
     private final Optional<List<String>> scopes;
 
     private final Optional<List<String>> additionalScopes;
@@ -65,6 +67,7 @@ public final class App {
             Optional<Double> featuredWeight,
             List<AppScopeProfilesItem> scopeProfiles,
             Optional<String> oauthAppId,
+            Optional<AppWorkdayOfficialOauthApp> workdayOfficialOauthApp,
             Optional<List<String>> scopes,
             Optional<List<String>> additionalScopes,
             Optional<AppScopeLabels> scopeLabels,
@@ -80,6 +83,7 @@ public final class App {
         this.featuredWeight = featuredWeight;
         this.scopeProfiles = scopeProfiles;
         this.oauthAppId = oauthAppId;
+        this.workdayOfficialOauthApp = workdayOfficialOauthApp;
         this.scopes = scopes;
         this.additionalScopes = additionalScopes;
         this.scopeLabels = scopeLabels;
@@ -172,6 +176,14 @@ public final class App {
     }
 
     /**
+     * @return The app's Workday-official OAuth client, with its scopes. Only present for Workday orgs; absent for all other orgs. Absent when the app has no enabled Workday-official client.
+     */
+    @JsonProperty("workday_official_oauth_app")
+    public Optional<AppWorkdayOfficialOauthApp> getWorkdayOfficialOauthApp() {
+        return workdayOfficialOauthApp;
+    }
+
+    /**
      * @return The OAuth scopes requested when an account connects through this OAuth client, or, on an app, through the app's Pipedream official OAuth client and no <code>oauth_scope_profile</code>. <code>null</code> when the app doesn't use OAuth or has no official client. Absent when the app is embedded in another resource, such as an account.
      */
     @JsonProperty("scopes")
@@ -218,6 +230,7 @@ public final class App {
                 && featuredWeight.equals(other.featuredWeight)
                 && scopeProfiles.equals(other.scopeProfiles)
                 && oauthAppId.equals(other.oauthAppId)
+                && workdayOfficialOauthApp.equals(other.workdayOfficialOauthApp)
                 && scopes.equals(other.scopes)
                 && additionalScopes.equals(other.additionalScopes)
                 && scopeLabels.equals(other.scopeLabels);
@@ -237,6 +250,7 @@ public final class App {
                 this.featuredWeight,
                 this.scopeProfiles,
                 this.oauthAppId,
+                this.workdayOfficialOauthApp,
                 this.scopes,
                 this.additionalScopes,
                 this.scopeLabels);
@@ -339,6 +353,13 @@ public final class App {
         _FinalStage oauthAppId(String oauthAppId);
 
         /**
+         * <p>The app's Workday-official OAuth client, with its scopes. Only present for Workday orgs; absent for all other orgs. Absent when the app has no enabled Workday-official client.</p>
+         */
+        _FinalStage workdayOfficialOauthApp(Optional<AppWorkdayOfficialOauthApp> workdayOfficialOauthApp);
+
+        _FinalStage workdayOfficialOauthApp(AppWorkdayOfficialOauthApp workdayOfficialOauthApp);
+
+        /**
          * <p>The OAuth scopes requested when an account connects through this OAuth client, or, on an app, through the app's Pipedream official OAuth client and no <code>oauth_scope_profile</code>. <code>null</code> when the app doesn't use OAuth or has no official client. Absent when the app is embedded in another resource, such as an account.</p>
          */
         _FinalStage scopes(Optional<List<String>> scopes);
@@ -374,6 +395,8 @@ public final class App {
 
         private Optional<List<String>> scopes = Optional.empty();
 
+        private Optional<AppWorkdayOfficialOauthApp> workdayOfficialOauthApp = Optional.empty();
+
         private Optional<String> oauthAppId = Optional.empty();
 
         private List<AppScopeProfilesItem> scopeProfiles = new ArrayList<>();
@@ -408,6 +431,7 @@ public final class App {
             featuredWeight(other.getFeaturedWeight());
             scopeProfiles(other.getScopeProfiles());
             oauthAppId(other.getOauthAppId());
+            workdayOfficialOauthApp(other.getWorkdayOfficialOauthApp());
             scopes(other.getScopes());
             additionalScopes(other.getAdditionalScopes());
             scopeLabels(other.getScopeLabels());
@@ -507,6 +531,26 @@ public final class App {
         @JsonSetter(value = "scopes", nulls = Nulls.SKIP)
         public _FinalStage scopes(Optional<List<String>> scopes) {
             this.scopes = scopes;
+            return this;
+        }
+
+        /**
+         * <p>The app's Workday-official OAuth client, with its scopes. Only present for Workday orgs; absent for all other orgs. Absent when the app has no enabled Workday-official client.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage workdayOfficialOauthApp(AppWorkdayOfficialOauthApp workdayOfficialOauthApp) {
+            this.workdayOfficialOauthApp = Optional.ofNullable(workdayOfficialOauthApp);
+            return this;
+        }
+
+        /**
+         * <p>The app's Workday-official OAuth client, with its scopes. Only present for Workday orgs; absent for all other orgs. Absent when the app has no enabled Workday-official client.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "workday_official_oauth_app", nulls = Nulls.SKIP)
+        public _FinalStage workdayOfficialOauthApp(Optional<AppWorkdayOfficialOauthApp> workdayOfficialOauthApp) {
+            this.workdayOfficialOauthApp = workdayOfficialOauthApp;
             return this;
         }
 
@@ -707,6 +751,7 @@ public final class App {
                     featuredWeight,
                     scopeProfiles,
                     oauthAppId,
+                    workdayOfficialOauthApp,
                     scopes,
                     additionalScopes,
                     scopeLabels,
